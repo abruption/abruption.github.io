@@ -37,12 +37,24 @@ jobs:
         env:
           JEKYLL_ENV: production
         run: |
+          test ! -e ontology-corpus-sources.json
+          trap 'rm -f ontology-corpus-sources.json' EXIT
+          cat > ontology-corpus-sources.json <<'LIQUID'
+          ---
+          layout: null
+          permalink: /ontology-corpus-sources.json
+          ---
+          [{% for item in site.posts %}{{ item.path | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]
+          LIQUID
           bundle exec jekyll b
 
           if [[ -n $SPEC_TEST ]]; then
             # Bypass the defects of htmlproofer
             bundle exec jekyll b -b "" -d "$SPEC_TEST"
           fi
+
+      - name: Export published Ontology corpus
+        run: python3 tools/export-ontology-corpus.py
 
       - name: Test Site
         run: |
