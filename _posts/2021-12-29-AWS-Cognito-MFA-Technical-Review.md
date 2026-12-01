@@ -10,9 +10,9 @@ tags: [Cognito, 2FA, MFA, Authentication]
 
 ## [Cognito UserPool 인증 흐름](https://docs.aws.amazon.com/ko_kr/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow.html)
 
-현대식 인증 흐름에는 사용자의 자격 증명을 확인하기 위해 암호 외에도 새로운 챌린지 유형이 통합되어 있습니다. 인증은 두 가지 공통 단계로 일반화되며, 이러한 단계는 두 API 작업인 `InitiateAuth` 및 `RespondToAuthChallenge`를 통해 구현됩니다.
+Cognito 인증은 비밀번호 확인으로 끝나지 않을 수 있다. 추가 확인이 필요하면 `InitiateAuth`로 인증을 시작하고 `RespondToAuthChallenge`로 다음 챌린지에 답한다.
 
-인증이 실패하거나 사용자에게 토큰이 발행될 때까지 사용자는 연속 챌린지에 응답하여 인증합니다. Amazon에서는 서로 다른 챌린지를 포함하기 위해 반복 실행되는 이러한 두 단계를 통해 사용자 지정 인증 흐름을 지원할 수 있습니다.
+사용자는 토큰을 받거나 인증이 실패할 때까지 챌린지에 차례로 응답한다. Cognito는 이 두 API를 반복 호출해 여러 단계로 구성된 사용자 지정 인증 흐름을 처리한다.
 
 ![UserPool_Flow](https://docs.aws.amazon.com/ko_kr/ko_kr/cognito/latest/developerguide/images/cognito-user-pool-auth-flow-srp.png)
 

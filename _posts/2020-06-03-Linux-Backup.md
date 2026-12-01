@@ -89,7 +89,7 @@ find /home/backup/ -type f -mtime +5 | sort | xargs rm -f
 <br/>
 
 ## 작성한 쉘 스크립트가 정상적으로 실행되어 백업 파일이 생성되었는지 확인
-- 정상적으로 백업파일이 생성되었으며, `today` 변수를 이용하여 파일명에 생성날짜를 추가한 것도 정상적으로 동작하는 것을 확인할 수 있다.
+- 백업 파일이 정상적으로 생성됐고, `today` 변수로 파일명에 날짜를 붙이는 기능도 제대로 동작했다.
 
 ![linux6](/assets/img/sample/linux6.jpg)
 

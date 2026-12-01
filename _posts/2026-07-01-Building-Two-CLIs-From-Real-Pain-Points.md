@@ -13,7 +13,7 @@ tags: [cli, npm, oci, oracle-cloud, node.js, typescript, release-please, keyring
 - **agy-cli-usage**: Antigravity CLI(`agy`)의 `/usage` 패널은 인터랙티브 TUI에서만 볼 수 있다. 헤드리스로 띄운 서버 프로세스가 "지금 쿼타 얼마나 남았는지" 알아야 하는데, 물어볼 방법이 없었다.
 - **oci-cost-cli**: Oracle Cloud의 Usage API가 반환하는 JSON은 항목 하나당 필드가 20개 가까이 되는데 대부분 null이고, 같은 SKU가 통화별로 중복돼서 나온다. 한국 리전과 미국 리전 두 개의 Always Free 테넌시를 매번 따로 조회하고 손으로 합산하는 게 일이었다. AWS에는 `aws-cost-cli` 같은 커뮤니티 도구가 있는데 OCI에는 공식 SDK 원시 클라이언트와 스타 0개짜리 데모 스크립트 두 개뿐이었다.
 
-둘 다 npm에 공개했고([`agy-cli-usage`](https://www.npmjs.com/package/agy-cli-usage), [`oci-cost-cli`](https://www.npmjs.com/package/oci-cost-cli)), 만들면서 반복해서 부딪힌 설계 문제와 배포 삽질이 겹쳤다. 이 글은 그 교집합을 정리한 것이다.
+둘 다 npm에 공개했고([`agy-cli-usage`](https://www.npmjs.com/package/agy-cli-usage), [`oci-cost-cli`](https://www.npmjs.com/package/oci-cost-cli)), 만들다 보니 설계와 배포에서 비슷한 문제를 반복해서 만났다. 여기서는 두 도구에서 겹친 부분을 중심으로 살펴본다.
 
 ## agy-cli-usage — TUI 뒤에 숨은 API를 직접 호출하기
 

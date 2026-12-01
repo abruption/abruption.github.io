@@ -22,7 +22,7 @@ Homebrew는 Terminal에서 아래의 명령어를 이용하면 자동으로 설�
 
 물론 CLT가 설치되지 않아도 Homebrew 설치과정에서 알아서 설치해주며, Homebrew 설치가 다 되었다면 `brew help` 명령어를 입력하여 정상적으로 설치되었는지 확인해본다.
 
-이후, Homebrew의 설치경로가 달라졌기때문에 해당 경로를 잡아줘야하므로 아래의 명령어 중 하나를 터미널에 입력하며 된다.
+Homebrew의 설치 경로가 달라졌으므로, 아래 명령어 중 하나를 터미널에 입력해 경로를 설정하면 된다.
 
 ~~~bash
 echo "export PATH=/opt/homebrew/bin:$PATH" >> ~/.zshrc
@@ -36,4 +36,4 @@ echo "export PATH=/opt/homebrew/bin:$PATH" >> ~/.zshrc
 export PATH=/opt/homebrew/bin:$PATH
 ~~~
 
-명령어를 입력한 뒤 터미널에 `source ~/.zshrc`를 입력하여 적용시키면 최종 설치는 끝이난다.
+명령어를 입력한 뒤 터미널에서 `source ~/.zshrc`를 실행하면 설정이 적용되고 설치가 완료된다.

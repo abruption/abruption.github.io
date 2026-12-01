@@ -6,8 +6,8 @@ categories: [Programming, Mac]
 tags: [Python, Mac]
 ---
 
-Mac에서 Python을 사용하려고 `HomeBrew`나 `python -V` 명령어를 이용하게 되면 기본적으로 설치되어 있는 2.7버전을 나타낸다.
-보통 Python을 사용할 때는 3버전 이상을 권장하기때문에 `HomeBrew`를 통해 설치하게되는데 일단 HomeBrew 설치방법에 대해서 살펴보자.
+Mac에서 Python을 사용하려고 `HomeBrew`를 이용하거나 `python -V` 명령어를 실행하면 기본으로 설치된 2.7 버전이 표시된다.
+Python은 보통 3버전 이상 사용을 권장하므로 `HomeBrew`로 설치한다. 먼저 HomeBrew 설치 방법부터 살펴보자.
 
 ## HomeBrew 설치하기
 

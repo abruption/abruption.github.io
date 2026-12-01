@@ -501,7 +501,7 @@ function resolveStepParams(
 
 ### Delete/Update 시 선행 데이터 보존
 
-Delete나 Update 트리거는 특수한 문제가 있다. CRUD 수행 후에는 원본 데이터가 이미 변경/삭제되어 있으므로, **CRUD 실행 전에 원본 데이터를 조회하여 보존**해야 한다.
+Delete와 Update 트리거에는 별도로 고려할 점이 있다. CRUD를 수행한 뒤에는 원본 데이터가 이미 변경되거나 삭제되므로, **CRUD 실행 전에 원본 데이터를 조회해 보존**해야 한다.
 
 ```typescript
 async function handleDeleteWithTrigger(event: EventContext): Promise<void> {

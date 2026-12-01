@@ -9,7 +9,7 @@ tags: [Lambda, Serverless, npm]
 # AWS Lambda PDF 템플릿 업로드 & 다운로드 기능을 위한 라이브러리 기술검토 정리
 
 ## `pdf2json` 모듈을 사용한 테스트 진행 
-- PDF를 바이너리에서 JSON 형식으로 구문 분석하고 변환하는 모듈로 pdf.js 기반으로 작성
+- PDF 바이너리를 JSON 형식으로 파싱·변환하는 모듈이며, pdf.js를 기반으로 작성되었습니다.
 - 타 모듈에 비해 폭넓은 정보를 추출하여 제공함 (Page 요소, 스타일, Formatter 유형 등)
 - 모듈 내에서 encodeURIComponent 처리를 하고 있으므로 특수문자가 원문 그대로가 아닌 Encoding 되어 내려옴 (Case 특정 불가)  
 → Parsing하여 반환된 JSON 파일 내에 Text Align에 대한 정보가 내려오고는 있으나, 모듈 소스 내에서는 Left로 Fix 되어있음 (좌측, 우측, 가운데 정렬 무시)
@@ -21,7 +21,7 @@ tags: [Lambda, Serverless, npm]
 ## `pdf-parse` (PDF 정보 추출 모듈)
 - 해당 파일의 메타데이터 (PDF Format Version, Title, 작성 프로그램, 작성 OS, 생성&수정일자) 출력 지원
 - 해당 PDF 파일의 텍스트 출력 기능 제공 (좌, 우, 가운데 정렬 기능 미제공)  
-→ PDF 파일 내의 텍스트 정보 출력은 가능하나 색상과 정렬 정보는 내려오지 않음
+→ PDF 텍스트는 출력할 수 있지만 색상과 정렬 정보는 제공되지 않음
 
 ## `pdffiller` (PDF 정보 추출 및 변환 모듈)
 - PDF 템플릿에 대한 값 설정, 템플릿 초기화, 변환 등의 기능 제공

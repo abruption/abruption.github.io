@@ -20,7 +20,7 @@ AWS Lambda와 유사한 컴퓨팅 서비스로는 Microsoft Azure의 `Azure Func
 - 빠른 개발   
     → 오직 비즈니스 로직에만 신경쓰면서 코드만 Lambda에 업로드하면 되므로 개발 속도와 서비스 출시를 앞당길 수 있다.
 - 자동 확장  
-	 → AWS에서 자동적으로 Auto-Scaling 하기때문에 유입되는 요청에 갯수에 따라 서버를 관리할 필요가 없다.
+	 → AWS가 자동으로 Auto-Scaling을 처리하므로 유입되는 요청 수에 따라 서버를 관리할 필요가 없다.
 - 쉬운 운영 관리  
     → 자동 확장의 연장선상으로 AWS에서 자동으로 관리하기때문에 서버 운영에 대한 부담이 없다.
 - 비용 절감  
@@ -40,7 +40,7 @@ AWS Lambda와 유사한 컴퓨팅 서비스로는 Microsoft Azure의 `Azure Func
 - Cold Start   
 	→ Lambda는 처음 실행하거나, 일정시간 경과 후 실행 시에 내부적으로 Code Download, 부트스트래핑 등의 절차를 거치므로 리소스를 구성하는 시간이 필요하다.
 - 모니터링 및 로그   
-	→ AWS의 CloudWatch를 통해 확인할 수 있으나 접근성과 가독성 측면에서 불편한 측면이 있다.
+    → AWS의 CloudWatch로 확인할 수 있지만, 접근성과 가독성 면에서는 불편하다.
 
 > 동시 실행 횟수는 Region에 따라 상이 [Developer Guide: Lambda function scaling](https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/invocation-scaling.html)
 

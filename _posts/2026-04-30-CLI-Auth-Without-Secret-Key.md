@@ -48,7 +48,7 @@ CLI (my-tool login)
 
 ### Loopback 서버 구현
 
-핵심은 3개의 엔드포인트다. `GET /callback`은 Clerk.js를 포함한 HTML을 반환하고, `POST /token`은 브라우저에서 발급된 JWT를 수신하고, `POST /error`는 브라우저 측 오류를 CLI에 전파한다.
+로그인 흐름은 엔드포인트 세 개로 나뉜다. `GET /callback`은 Clerk.js를 포함한 HTML을 반환하고, `POST /token`은 브라우저에서 발급된 JWT를 받고, `POST /error`는 브라우저에서 발생한 오류를 CLI에 전달한다.
 
 ```ts
 const server = createServer(async (req, res) => {

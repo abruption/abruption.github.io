@@ -6,13 +6,13 @@ categories: [Programming, Ubuntu]
 tags: [Linux, Ubuntu, Azure]
 ---
 
-최근 Azure for Student Plan에 가입해서 우분투 서버를 하나 더 사용중에 있던 중, 18.03 LTS에서 20.04 LTS로 업그레이드 후에 자주 일어나는 일이라서 문제가 또 발생하면 보기 위해서 글을 적어보려고 한다.
+최근 Azure for Student Plan에 가입해 우분투 서버를 하나 더 사용하게 됐으며, 18.03 LTS에서 20.04 LTS로 업그레이드한 뒤 자주 겪는 문제라 다시 발생하면 참고할 수 있도록 기록해 둔다.
 
 <br />
 
 ![ERROR](/assets/img/sample/connect_error.png)
 
-현재 Ubuntu 서버에 로그인을 하게 되면 위와 같은 문제가 뜨는데 아래의 명령어를 이용하면 해결된다고 한다.
+Ubuntu 서버에 로그인하면 위와 같은 문제가 나타나며, 아래 명령어로 해결할 수 있다고 한다.
 
 ~~~bash
 sudo rm -f /var/lib/ubuntu-release-upgrader/release-upgrade-available 

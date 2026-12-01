@@ -22,7 +22,7 @@ end insertNode()
 
 <br/>
 
-1. `new.rlink ← pre.rlink` : 노드 `pre`의 `rlink` 값을 노드 `new`의 `rlink`에 저장한다. 즉, 노드 `pre`의 오른쪽 노드(`pre` 다음 노드의 `llink`)를 삽입할 노드 `new`의 오른쪽 노드로 연결한다.
-2. `pre.rlink ← new` : 새 노드 `new`의 참조값을 노드 `pre`의 `rlink`에 저장한다. 즉, 노드 `new`를 노드 `pre`의 오른쪽 노드로 연결한다.
-3. `new.llink ← pre` : 참조변수 pre의 값을 삽입할 노드 new의 llink에 저장한다. 즉, 노드 `pre`를 노드 `new`의 왼쪽 노드로 연결한다
+1. `new.rlink ← pre.rlink` : 먼저 `pre`의 오른쪽 이웃을 `new.rlink`에 연결한다. 새 노드가 기존 오른쪽 이웃을 이어받는 단계다.
+2. `pre.rlink ← new` : 이제 `pre`의 오른쪽 링크를 `new`로 바꾼다.
+3. `new.llink ← pre` : 반대 방향 링크도 맞춘다. `new`의 왼쪽 노드는 `pre`가 된다.
 4. `new.rlink.link ← new `: `new`의 값을 노드 `new`의 오른쪽 노드(`new.rlink`)의 `llink`에 저장한다. 즉, 노드 `new`의 오른쪽 노드의 왼쪽 노드로 노드 `new`를 연결한다.

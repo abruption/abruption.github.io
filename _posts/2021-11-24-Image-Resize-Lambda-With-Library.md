@@ -21,8 +21,8 @@ tags: [Lambda, Serverless, Node.js, npm, Library]
 2. **S3 Event를 트리거로 사용하는 ImageResize Lambda**
    - S3 이벤트 알림의 Prefix 경로에 와일드카드 문자는 객체 키 이름으로 사용할 수 있으므로 이벤트 알림이 정상동작하지 않는 문제가 발생한다. [(링크)](https://aws.amazon.com/ko/premiumsupport/knowledge-center/s3-event-notification-filter-wildcard/)
    - S3의 이벤트 알림 생성으로 접두사에 폴더명을 지정할 수 있다.
-   - 단, 같은 폴더 내에 리사이징된 이미지 파일을 저장할 경우 재귀함수처럼 무한반복되므로 파일명 중복체크 로직 등이 필요하다.
-   - 위와 같은 문제를 개선하기 위해 Original 파일과 Resize 파일의 저장 위치는 버킷 또는 폴더가 다르게 저장되도록 해야 한다.
+   - 단, 같은 폴더에 리사이징된 이미지 파일을 저장하면 재귀적으로 무한 반복되므로 파일명 중복 확인 로직 등이 필요하다.
+   - 위와 같은 문제를 개선하려면 Original 파일과 Resize 파일을 서로 다른 버킷 또는 폴더에 저장해야 한다.
    - 위에서 반환받은 결과 파일이 존재하지 않다면 기존의 Rollback 처리한다.
    - **특정 환경 Bucket에 이벤트 알림을 설정하여 `/temp` 폴더에 이미지가 업로드되면 App 환경에 맞는 디렉토리 구조의 현재 날짜에 thumb 이미지를 저장하는 방식으로 구현 (Tenent 번호는 DB에 접속하여 split하여 입력하도록)**
    - **이미지 업로드 시에 헤더에 `x-amz-meta-rotate`라는 Key 값을 추가하여 회전 정보를 담아 저장한 뒤, Resize 또는 원본 데이터의 HeadObject로 데이터를 확인하여 회원 수정을 처리하도록 구현**

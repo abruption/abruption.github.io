@@ -5,15 +5,15 @@ date: 2021-02-10 08:55:00 +0900
 categories: [Programming, Mac]
 tags: [Mac, iTerm2, Oh-My-Zsh, Zsh]
 ---
-**macOS 10.15 Catalina부터 기본 쉘(Shell)이 `bash`에서 `zsh`로 변경되었으므로,**   
-**기본 쉘이 zsh가 아닌 경우 첨부링크를 참고하여 변경 후에 진행하기를 바란다.**   
+**macOS 10.15 Catalina부터 기본 쉘(Shell)이 `bash`에서 `zsh`로 변경되었다.**<br />
+**기본 쉘이 zsh가 아니라면 첨부 링크를 참고해 변경한 뒤 진행하자.**<br />
 <https://abruption.github.io/posts/Change-basic-shell-on-mac>
 
 <br />
 
 ## iTerm2
 
-`iTerm2`는 Mac의 기본 Terminal을 대체하는 프로그램이며 MacOS 10.14 이상에서 정상작동한다. 테마 변경이나 여러가지 기능들을 탑재하고 있어 나또한 Terminal 대신 사용중에 있다.  
+`iTerm2`는 Mac의 기본 Terminal을 대체하는 프로그램이며 MacOS 10.14 이상에서 정상작동한다. 테마 변경 등 여러 기능을 제공해 나도 Terminal 대신 사용하고 있다.
 
 설치는 아래 링크를 눌러 설치하거나, homebrew에서 아래의 명령어를 이용하여 설치하면 된다.
 

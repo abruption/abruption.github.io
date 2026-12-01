@@ -6,11 +6,11 @@ categories: [Programming, Mac]
 tags: [M1, Silicon, Apple, Mac, Jekyll]
 ---
 
-Intel 맥에서 Apple Silicon M1 맥으로 기변한 이후에 Github Page에 글을 작성하기 위해 여러차례 시도해보았지만 실패했었던 Jekyll 설치방법에 대해 공유하고자 글을 작성해본다.
+Intel 맥에서 Apple Silicon M1 맥으로 바꾼 뒤 Github Page에 글을 올리려고 Jekyll 설치를 여러 차례 시도했지만 실패해, 그 설치 방법을 이 글에서 공유한다.
 
 >현재 Homebrew 설치버전은 3.0으로 Apple Silicon M1을 Native로 지원하는 버전이다.
 
-일단 Jekyll을 사용하기 위해서는 Ruby와 rbenv(또는 rvm)을 설치해야 하는데, 해당 글에는 rbenv를 설치하는 방법을 서술 할 예정이다.
+Jekyll을 사용하려면 Ruby와 rbenv(또는 rvm)을 설치해야 하며, 이 글에서는 rbenv 설치 방법을 설명한다.
 
 <br />
 

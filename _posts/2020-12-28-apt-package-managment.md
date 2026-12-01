@@ -15,8 +15,7 @@ The following packages have been kept back:
   gimp gimp-data libgegl-0.0-0 libgimp2.0
 ~~~
 
-간혹 apt-get update && apt-get upgrade를 진행할 경우 위와 같은 오류가 뜨면서 업데이트가 진행되지 않는 경우가 있는데,  
-이 문제는 설치 한 패키지 중 하나에서 종속성이 변경되면서 업그레이드를 실행하기 위해 새 패키지를 설치해야 할 경우에 뜬다.
+간혹 apt-get update && apt-get upgrade를 실행하면 위와 같은 메시지와 함께 업그레이드가 진행되지 않을 수 있다. 설치된 패키지의 종속성이 바뀌어 업그레이드에 새 패키지 설치가 필요한 경우에 이 메시지가 나타난다.
 
 <br/>
 

@@ -12,7 +12,7 @@ tags: [Analytics, Google, DataStudio]
 - 기존 Page 데이터 중심으로 구성되어 있는 UA(Universal Analytics)와 Event 데이터 중심으로 구성되어 있는 GA4(Google Analytics 4)가 존재
 - 기존 UA와 다르게 GA4는 Web과 App 모두 추적하기 위해 Page보다는 Event/Segment 중심으로 데이터를 수집 
 - App과 Web의 데이터를 통합해서 보고 쉽게 관리하려는 목적으로는 GA4가 적합  
-→ UA를 사용할 경우 App의 데이터는 Firebase를 통해 데이터를 확인하고 별도의 서비스를 통해 데이터를 통합하는 작업이 필요
+→ UA에서는 App 데이터를 Firebase에서 확인한 뒤, 별도 서비스를 통해 통합해야 함
 
 <br>
 
@@ -103,7 +103,7 @@ Dimension은 웹사이트 또는 앱에 대한 이벤트 데이터를 설명하�
 보고서 요청을 제출할 때 특정 Dimension 값에 대한 데이터만 반환하도록 요청할 수 있습니다. Dimension을 필터링하려면 요청 본문에서 dimensionFilter 필드에 [FilterExpression](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression)을 지정하면 됩니다.
 
 ### Metrics
-Metrics는 웹사이트 또는 앱에 대한 이벤트 데이터에 대한 정량적 측정이며, 보고서 요청에서 하나 이상의 Metrics을 지정할 수 있습니다.
+Metrics는 웹사이트 또는 앱의 이벤트 데이터를 정량적으로 측정하는 지표로, 보고서 요청에서 하나 이상 지정할 수 있습니다.
 
 ### Pagination
 기본적으로 보고서 응답에는 최대 처음 10,000개의 이벤트 데이터 행이 포함됩니다. 10,000~100,000개의 행이 있는 보고서의 경우 RunReportRequest "limit": 10000에 포함하여 최대 100,000개의 행을 검색할 수 있습니다.

@@ -36,6 +36,6 @@ end insertLastNode()
 
 1. `if(list = null)` : `list`가 공백 리스트인 경우에 마지막 노드 삽입 연산은 중간노드로 삽입하는 과정과 같다
 2. `list`가 공백이 아닌 경우
-    - `temp←list` : 마지막 노드로 삽입하기 위해서는 마지막 노드를 먼저 찾아야 한다. 따라서 링크 필드를 따라 노드를 순회할 임시 참조변수 `temp`에 리스트의 첫 번째 노드 주소를 저장한다.
-    - `while(temp.link ≠ null) do temp←temp.list` : `while` 반복문을 수행하는 동안 `temp`가 노드의 링크 필드를 따라 이동한다. 그리고 링크 필드가 null인 마지막 노드를 찾는다.
-    - `temp.link←newnode` : `temp`가 가리키는 노드(마지막 노드)의 링크 필드에 삽입할 새 노드 `newnode`의 참조 값 을 저장한다. 즉, 리스트 `list`의 마지막 노드 뒤에 새 노드 `newnode`를 연결하게 한다.
+    - `temp←list` : 삽입할 자리를 찾으려면 먼저 리스트 끝까지 가야 한다. `temp`를 첫 노드로 잡고 링크를 따라가며 마지막 노드를 찾는다.
+    - `while(temp.link ≠ null) do temp←temp.list` : `temp.link`가 null이 아니면 아직 다음 노드가 있다는 뜻이다. 반복할 때마다 `temp`를 다음 노드로 옮기고, 링크가 null인 노드에서 멈춘다.
+    - `temp.link←newnode` : 마지막 노드의 링크에 새 노드 `newnode`를 연결한다. 이제 `newnode`가 리스트의 마지막 노드가 된다.

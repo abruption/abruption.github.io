@@ -6,8 +6,8 @@ categories: [Programming, Mac]
 tags: [M1, Silicon, Apple, Mac, Golang, Google]
 ---
 
-Apple Silicon M1 맥북을 사용하면서 M1 Native 앱인지, 아닌지에 대해 신경쓰는 일이 많아졌다.   
-아래와 같이 Apple Silicon M1에 호환되는 프로그램인지 아닌지 알려주는 홈페이지까지 있으니 나만의 기우는 아닌가보다.
+Apple Silicon M1 맥북을 사용하면서 앱이 M1 Native인지 아닌지 신경 쓰게 됐다.<br />
+Apple Silicon M1 호환 여부를 알려주는 홈페이지도 있으니, 나만의 기우는 아닌가 보다.
 <https://isapplesiliconready.com>
 
 <br />
@@ -30,5 +30,5 @@ go get golang.org/dl/go1.16rc1
 
 <br />
 
-설치되었는지 확인하려면 터미널에 `go version`를 입력하면 되고, 문제없이 설치가 되었다면 아래와 같은 화면을 볼 수 있을것이다.
+터미널에서 `go version`을 입력해 설치 여부를 확인할 수 있으며, 정상적으로 설치되었다면 아래와 같은 화면이 나온다.
 ![golang](/assets/img/sample/golang.png)

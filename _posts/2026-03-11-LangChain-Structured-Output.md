@@ -144,7 +144,7 @@ console.log(result);
 
 ## 그래서 어떻게 고를까
 
-LangChain에서 구조화된 출력을 다룰 때 기억할 건 두 가지다.
+두 방법은 역할이 다르다.
 
 - **처음부터 제대로**: `.withStructuredOutput()` + Zod 스키마의 `.describe()` 활용
 - **실패에 대비**: `OutputFixingParser`로 자동 복구 레이어 추가

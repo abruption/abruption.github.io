@@ -94,7 +94,7 @@ Agy 버전 차이도 중요했다. 1.1.10의 `agy -p /usage --output-format json
 
 ## 정리
 
-이 글에서 지금 확실하게 말할 수 있는 건 네 가지다. 직접 quota 조회 구현은 기술적으로 끝났고, main 반영은 아직 기다리는 중이다. #22055의 현재 상태는 `OPEN`·`MERGEABLE`/`UNSTABLE`이지 merged나 CI-passing이 아니다. 내 버전 호환성 검증·리뷰 기여는 공개적으로 인정됐지만 code Contributor 등재 목표는 끝났다. 그리고 만료 로그인 오류를 auth-specific하게 분류하는 문제는 아직 해결됐다고 단정할 수 없다.
+확인된 내용만 추리면 이렇다. 직접 quota 조회 구현은 기술적으로 끝났고, main 반영은 아직 기다리는 중이다. #22055는 `OPEN`·`MERGEABLE`/`UNSTABLE` 상태였으며, merged나 CI-passing은 아니었다. 내 버전 호환성 검증과 리뷰 기여는 PR 본문에서 인정됐지만, GitHub 코드 기여자로 표시되는 개인 목표는 접었다. 만료된 로그인 오류를 따로 분류하는 문제도 해결됐다고 단정할 수 없다.
 
 ## 참고 링크
 
