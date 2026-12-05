@@ -21,8 +21,7 @@ order: 5
 - Apple MacBook Pro 14" (2024), M4 Pro / 24GB / 512GB
 - Apple Mac mini, M4 / 16GB / 256GB
 - Apple iPhone 17 Pro, Silver / 256GB
-- Apple iPad Air (5th generation)
-- Apple iPad mini 6 (planned for sale)
+- Apple iPad Air (M1)
 - Apple Watch Ultra 1
 - Apple AirPods 4 (ANC)
 - Apple AirPods Pro 2
