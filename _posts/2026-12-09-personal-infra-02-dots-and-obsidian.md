@@ -2,6 +2,7 @@
 title: "개인 인프라 운영기 ② 카드 취소 알림이 와도 장부부터 고치지는 않는다"
 description: "ChatGPT Dots와 Obsidian을 MCP로 연결하고, 검색과 수정안 제출을 나눠서 운영한 이야기다."
 author: abruption
+date: 2026-12-09 09:01:00 +0900
 categories: [Programming, Infrastructure]
 tags: [chatgpt, obsidian, ontology, mcp, fts5]
 ---

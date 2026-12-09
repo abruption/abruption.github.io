@@ -2,6 +2,7 @@
 title: "개인 인프라 운영기 ① 서버를 내린 뒤에도 블로그 챗봇은 답해야 했다"
 description: "공개 탐색기를 Cloudflare Workers로 옮기고, GitHub Pages가 실제로 발행한 글만 검색에 넣었다."
 author: abruption
+date: 2026-12-09 09:00:00 +0900
 categories: [Programming, Infrastructure]
 tags: [cloudflare, workers, github-pages, jekyll, sqlite]
 ---

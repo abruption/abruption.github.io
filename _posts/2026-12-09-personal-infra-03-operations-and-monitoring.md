@@ -2,6 +2,7 @@
 title: "개인 인프라 운영기 ③ 로그인 화면이 200인데 서비스도 정상일까?"
 description: "리소스 모니터와 서비스 상태 페이지를 분리하고, 오래된 결과를 정상으로 표시하지 않도록 했다."
 author: abruption
+date: 2026-12-09 09:02:00 +0900
 categories: [Programming, Infrastructure]
 tags: [observability, uptime-kuma, cloudflare, tailscale, backup]
 ---
