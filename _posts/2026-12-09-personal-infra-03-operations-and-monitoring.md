@@ -11,6 +11,14 @@ tags: [observability, uptime-kuma, cloudflare, tailscale, backup]
 
 지금 나는 두 화면을 따로 열어 본다. [리소스 모니터](https://monitor.abruption.dev/)에는 한국과 미국의 OCI 서버 두 대, 그리고 Mac 두 대가 보낸 CPU·메모리·디스크 사용량이 나온다. [공개 상태 페이지](https://status.abruption.dev/)에는 Uptime Kuma가 검사한 서비스 상태와 가동률이 나온다. 서버 메모리가 넉넉한 건 첫 화면에서 알 수 있다. 로그인 뒤의 앱까지 제대로 열리는지에 답하려면 그 앱을 확인하는 검사가 필요하다. 두 화면의 수치를 굳이 점수 하나로 합치지 않은 이유다.
 
+![공개 리소스 요약과 장비별 CPU·메모리 지표]({{ '/assets/img/posts/personal-infrastructure-series/screenshots/resource-monitor.webp' | relative_url }})
+{: width="1440" height="783" }
+*리소스 모니터*
+
+![서비스별 가동 상태와 24시간 가동률]({{ '/assets/img/posts/personal-infrastructure-series/screenshots/public-status.webp' | relative_url }})
+{: width="1440" height="783" }
+*공개 상태 페이지*
+
 ![장비 수집기와 Uptime Kuma가 Worker에 각각 요약을 보내고, 내부 관리와 백업을 공개 화면에서 분리한 구성]({{ '/assets/img/posts/personal-infrastructure-series/operations-and-monitoring.svg' | relative_url }})
 
 ## 상태 페이지는 열리는데 검사 결과가 안 올 때
