@@ -44,12 +44,19 @@ As a convenience, `bash tools/test.sh --build` runs the production build before 
 ## Publishing this blog
 
 1. Create a topic branch from `master`, make the post or documentation change, and open a pull request targeting `master`. Follow the repository's pull request template and branch guidelines.
-2. After an approved pull request is merged, a non-ignored push to `master` runs the **Automatic build** workflow. It uses Ruby 3.2, runs the production Jekyll build and `bash tools/test.sh`, then invokes `tools/deploy.sh`.
-3. `tools/deploy.sh` pushes the generated site to `gh-pages`. GitHub then runs a separate `pages-build-deployment` deployment for that `gh-pages` commit. Check both the **Automatic build** run and the Pages deployment run: success of the first alone does not confirm that the site was served.
+2. After an approved pull request is merged, a non-ignored push to `master` runs the **Automatic build** workflow. The read-only build job uses Ruby 3.2, builds the production site, exports the public corpus, runs `bash tools/test.sh`, and uploads `_site/` as the `blog-site` artifact.
+3. The publish job downloads that run's artifact into a fresh checkout and checks for `index.html` and `ontology-corpus.json`. Only this job grants `contents: write` for `tools/deploy.sh`.
+4. `tools/deploy.sh` pushes the generated site to `gh-pages`. GitHub then runs a separate `pages-build-deployment` deployment for that `gh-pages` commit. Check both the **Automatic build** run and the Pages deployment run: success of the first alone does not confirm that the site was served.
 
 The workflow deliberately ignores changes limited to `README.md`, `.gitignore`, or `LICENSE`. A README-only change still runs the pull request CI checks, but does not trigger a public Pages deployment after merge. Changes to `_posts/` do trigger the publishing workflow.
 
 `tools/deploy.sh` is CI-only and refuses to run without `GITHUB_ACTION`. It replaces the ephemeral Actions checkout with the generated site as part of deployment. Do not run it manually or edit `gh-pages` directly.
+
+### Actions permissions
+
+After the workflow changes reach `master`, set the repository's default workflow permissions to read-only and disable permission for Actions to create and approve pull requests. Check the next build and Pages deployment after changing these settings.
+
+CI and the site build use read-only checkouts without persisted Git credentials. The template check reads the event metadata for newly opened, same-repository pull requests. It requests `pull-requests: write` only to close a submission missing its change type. Fork and Dependabot pull requests skip automatic closure.
 
 ## Credits
 

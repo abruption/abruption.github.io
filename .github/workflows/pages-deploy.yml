@@ -9,9 +9,11 @@ on:
       - README.md
       - LICENSE
 
-jobs:
-  continuous-delivery:
+permissions:
+  contents: read
 
+jobs:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,6 +21,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0  # for posts's lastmod
+          persist-credentials: false
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@32110d4e311bd8996b2a82bf2a43b714ccc91777 # v1.221.0
@@ -64,6 +67,36 @@ jobs:
             bash tools/test.sh
           fi
 
-      - name: Deploy
+      - name: Upload the tested site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blog-site
+          path: _site/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # deploy.sh switches to gh-pages and pushes with the checkout credential.
+      - name: Check out the deployment script and branch history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Download this run's site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: blog-site
+          path: _site/
+
+      - name: Publish to gh-pages
         run: |
+          test -s _site/index.html
+          test -s _site/ontology-corpus.json
           bash tools/deploy.sh
