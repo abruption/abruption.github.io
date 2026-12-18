@@ -1,20 +1,29 @@
-name: "Intercept bad issue/PRs"
+name: Check pull request template
 
 on:
-  issues:
-    types: [opened, reopened]
   pull_request:
-    types: [opened, reopened]
+    types: [opened]
+
+permissions: {}
 
 jobs:
   autoclose:
+    # Evaluate the description as data. Never check out or run PR code here.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]' &&
+      !contains(github.event.pull_request.body, '[x] Bug') &&
+      !contains(github.event.pull_request.body, '[x] New feat') &&
+      !contains(github.event.pull_request.body, '[x] Break') &&
+      !contains(github.event.pull_request.body, '[x] Doc')
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     steps:
-    - name: Auto close issues/pr that did not follow template
-      uses: roots/issue-closer@v1.1
-      with:
-        repo-token: ${{ secrets.GITHUB_TOKEN }}
-        issue-pattern: "\\[x\\] I have read"
-        issue-close-message: ":wave: Hi @${issue.user.login},\n\nThis issue is being automatically closed because it does not follow the issue template."
-        pr-pattern: "\\[x\\] Bug|\\[x\\] New feat|\\[x\\] Break|\\[x\\] Doc"
-        pr-close-message: ":wave: Hi @${pull_request.user.login},\n\nThis PR is being automatically closed because it does not follow the PR template."
+      - name: Close a pull request missing its change type
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr close "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --comment 'Please select a change type in the pull request template, then reopen this pull request.'
